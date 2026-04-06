@@ -1,0 +1,32 @@
+name: kyvshield_lite
+description: KyvShield KYC SDK — WebView wrapper. Same public API as the native SDK, powered by the KyvShield Web SDK loaded from the API server.
+version: 0.0.4
+homepage: https://kyvshield.sn
+repository: https://github.com/moussa-innolink/kyv_flutter_lite
+documentation: https://kyvshield.innolink.sn/developer
+issue_tracker: https://github.com/moussa-innolink/kyv_flutter_lite/issues
+topics:
+  - kyc
+  - identity-verification
+  - document-scanning
+  - liveness-detection
+  - webview
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.0.0
+  webview_flutter_android: ^4.0.0
+  webview_flutter_wkwebview: ^3.0.0
+  permission_handler: ^11.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
