@@ -592,6 +592,80 @@ class DocumentResult {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// AMLMatch
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// A single AML screening match entry.
+class AMLMatch {
+  final String entityId;
+  final String name;
+  final double score;
+  final List<String> datasets;
+  final List<String> topics;
+
+  const AMLMatch({
+    required this.entityId,
+    required this.name,
+    required this.score,
+    this.datasets = const [],
+    this.topics = const [],
+  });
+
+  factory AMLMatch.fromJson(Map<String, dynamic> json) {
+    return AMLMatch(
+      entityId: json['entity_id'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      score: (json['score'] as num?)?.toDouble() ?? 0.0,
+      datasets: (json['datasets'] as List<dynamic>?)?.cast<String>() ?? [],
+      topics: (json['topics'] as List<dynamic>?)?.cast<String>() ?? [],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AMLScreening
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// AML/sanctions screening result.
+class AMLScreening {
+  final bool performed;
+  final String status;
+  final String riskLevel;
+  final int totalMatches;
+  final List<AMLMatch> matches;
+  final String? screenedAt;
+  final int durationMs;
+
+  const AMLScreening({
+    required this.performed,
+    required this.status,
+    required this.riskLevel,
+    this.totalMatches = 0,
+    this.matches = const [],
+    this.screenedAt,
+    this.durationMs = 0,
+  });
+
+  bool get isClear => status == 'clear';
+  bool get hasMatches => status == 'match' && totalMatches > 0;
+
+  factory AMLScreening.fromJson(Map<String, dynamic> json) {
+    return AMLScreening(
+      performed: json['performed'] as bool? ?? false,
+      status: json['status'] as String? ?? 'disabled',
+      riskLevel: (json['riskLevel'] ?? json['risk_level']) as String? ?? 'low',
+      totalMatches: ((json['totalMatches'] ?? json['total_matches']) as num?)?.toInt() ?? 0,
+      matches: (json['matches'] as List<dynamic>?)
+              ?.map((m) => AMLMatch.fromJson(m as Map<String, dynamic>))
+              .toList() ??
+          [],
+      screenedAt: (json['screenedAt'] ?? json['screened_at']) as String?,
+      durationMs: ((json['durationMs'] ?? json['duration_ms']) as num?)?.toInt() ?? 0,
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // KYCResult
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -603,6 +677,7 @@ class KYCResult {
   final SelfieResult? selfieResult;
   final DocumentResult? rectoResult;
   final DocumentResult? versoResult;
+  final AMLScreening? amlScreening;
   final String? rejectionReason;
   final String? rejectionMessage;
   final List<String> fraudIndicators;
@@ -617,6 +692,7 @@ class KYCResult {
     this.selfieResult,
     this.rectoResult,
     this.versoResult,
+    this.amlScreening,
     this.rejectionReason,
     this.rejectionMessage,
     this.fraudIndicators = const [],
@@ -707,6 +783,7 @@ class KYCResult {
     final selfieData = (json['selfieResult'] ?? json['selfie_result']) as Map<String, dynamic>?;
     final rectoData = (json['rectoResult'] ?? json['recto_result']) as Map<String, dynamic>?;
     final versoData = (json['versoResult'] ?? json['verso_result']) as Map<String, dynamic>?;
+    final amlData = (json['amlScreening'] ?? json['aml_screening']) as Map<String, dynamic>?;
 
     return KYCResult(
       success: json['success'] as bool? ?? false,
@@ -716,6 +793,7 @@ class KYCResult {
       selfieResult: selfieData != null ? SelfieResult.fromJson(selfieData) : null,
       rectoResult: rectoData != null ? DocumentResult.fromJson(rectoData) : null,
       versoResult: versoData != null ? DocumentResult.fromJson(versoData) : null,
+      amlScreening: amlData != null ? AMLScreening.fromJson(amlData) : null,
       rejectionReason: (json['rejectionReason'] ?? json['rejection_reason']) as String?,
       rejectionMessage: (json['rejectionMessage'] ?? json['rejection_message']) as String?,
       fraudIndicators:
