@@ -470,6 +470,9 @@ class KyvshieldFlowConfig {
   /// NOTE: Technical config (ONNX model, threshold) managed backend-side
   final bool requireFaceMatch;
 
+  /// Require AML (Anti-Money Laundering) sanctions screening
+  final bool requireAml;
+
   /// Show intro page explaining the verification steps
   final bool showIntroPage;
 
@@ -507,6 +510,7 @@ class KyvshieldFlowConfig {
     this.selfieDisplayMode = SelfieDisplayMode.standard,
     this.documentDisplayMode = DocumentDisplayMode.standard,
     this.requireFaceMatch = true,
+    this.requireAml = false,
     this.showIntroPage = true,
     this.showInstructionPages = true,
     this.showResultPage = true,
@@ -535,6 +539,7 @@ class KyvshieldFlowConfig {
         stepChallengeModes = const {},
         documentDisplayMode = DocumentDisplayMode.standard,
         requireFaceMatch = false,
+        requireAml = false,
         showIntroPage = true,
         showInstructionPages = true,
         showResultPage = true,
@@ -554,6 +559,7 @@ class KyvshieldFlowConfig {
         stepChallengeModes = const {},
         selfieDisplayMode = SelfieDisplayMode.standard,
         requireFaceMatch = false,
+        requireAml = false,
         showIntroPage = true,
         showInstructionPages = true,
         showResultPage = true,
@@ -573,6 +579,7 @@ class KyvshieldFlowConfig {
         stepChallengeModes = const {},
         selfieDisplayMode = SelfieDisplayMode.standard,
         requireFaceMatch = false,
+        requireAml = false,
         showIntroPage = true,
         showInstructionPages = true,
         showResultPage = true,
@@ -592,6 +599,7 @@ class KyvshieldFlowConfig {
   })  : steps = const [CaptureStep.selfie, CaptureStep.recto],
         stepChallengeModes = const {},
         requireFaceMatch = true,
+        requireAml = false,
         showIntroPage = true,
         showInstructionPages = true,
         showResultPage = true,
@@ -611,6 +619,7 @@ class KyvshieldFlowConfig {
   })  : steps = const [CaptureStep.selfie, CaptureStep.recto, CaptureStep.verso],
         stepChallengeModes = const {},
         requireFaceMatch = true,
+        requireAml = false,
         showIntroPage = true,
         showInstructionPages = true,
         showResultPage = true,
@@ -626,6 +635,7 @@ class KyvshieldFlowConfig {
         selfieDisplayMode = SelfieDisplayMode.compact,
         documentDisplayMode = DocumentDisplayMode.compact,
         requireFaceMatch = true,
+        requireAml = false,
         showIntroPage = false,
         showInstructionPages = false,
         showResultPage = false,
@@ -642,6 +652,7 @@ class KyvshieldFlowConfig {
         selfieDisplayMode = SelfieDisplayMode.compact,
         documentDisplayMode = DocumentDisplayMode.compact,
         requireFaceMatch = true,
+        requireAml = false,
         showIntroPage = false,
         showInstructionPages = false,
         showResultPage = false,
@@ -658,6 +669,7 @@ class KyvshieldFlowConfig {
         selfieDisplayMode = SelfieDisplayMode.standard,
         documentDisplayMode = DocumentDisplayMode.standard,
         requireFaceMatch = true,
+        requireAml = false,
         showIntroPage = true,
         showInstructionPages = true,
         showResultPage = true,

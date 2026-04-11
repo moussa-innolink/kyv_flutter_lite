@@ -203,6 +203,7 @@ class _KyvshieldWebViewScreenState extends State<KyvshieldWebViewScreen>
       'showResultPage': flow.showResultPage,
       'showSuccessPerStep': flow.showSuccessPerStep,
       'requireFaceMatch': flow.requireFaceMatch,
+      'requireAml': flow.requireAml,
       'playChallengeAudio': flow.playChallengeAudio,
       'maxChallengeAudioPlay': flow.maxChallengeAudioPlay.count,
       'pauseBetweenAudioPlay': flow.pauseBetweenAudioPlay.inMilliseconds,
