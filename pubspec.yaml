@@ -1,6 +1,6 @@
 name: kyvshield_lite
 description: KyvShield KYC SDK — WebView wrapper. Same public API as the native SDK, powered by the KyvShield Web SDK loaded from the API server.
-version: 0.0.4
+version: 0.0.5
 homepage: https://kyvshield.sn
 repository: https://github.com/moussa-innolink/kyv_flutter_lite
 documentation: https://kyvshield.innolink.sn/developer
